@@ -40,6 +40,7 @@ public class CupomService {
     @Transactional
     public void deletar(UUID id) {
         Cupom cupom = buscarCupomPorId(id);
+        cupom.verificaStatusParaDelecao();
         cupom.alteraStatus(Status.DELETED);
         repository.save(cupom);
     }

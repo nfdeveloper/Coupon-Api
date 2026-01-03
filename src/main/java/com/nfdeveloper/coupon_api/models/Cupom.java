@@ -85,4 +85,10 @@ public class Cupom {
     public void alteraStatus(Status status){
         this.status = status;
     }
+
+    public void verificaStatusParaDelecao(){
+        if(this.status.equals(Status.DELETED)){
+            throw new RegraNegocioException("Cupom já está deletado");
+        }
+    }
 }
