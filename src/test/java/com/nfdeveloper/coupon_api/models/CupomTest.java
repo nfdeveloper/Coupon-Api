@@ -72,4 +72,18 @@ class CupomTest {
         
         assertEquals(Status.DELETED, cupom.getStatus());
     }
+
+    @Test
+    void verificaStatusParaDelecao_DeveLancarExcecaoSeJaEstiverDeletado() {
+        Cupom cupom = new Cupom(null, "CODE", "Desc", new BigDecimal("10.0"), LocalDateTime.now().plusDays(1), true, Status.DELETED, false);
+
+        assertThrows(RegraNegocioException.class, cupom::verificaStatusParaDelecao);
+    }
+
+    @Test
+    void verificaStatusParaDelecao_NaoDeveLancarExcecaoSeAtivo() {
+        Cupom cupom = new Cupom(null, "CODE", "Desc", new BigDecimal("10.0"), LocalDateTime.now().plusDays(1), true, Status.ACTIVE, false);
+
+        assertDoesNotThrow(cupom::verificaStatusParaDelecao);
+    }
 }

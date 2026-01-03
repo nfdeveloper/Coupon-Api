@@ -3,6 +3,7 @@ package com.nfdeveloper.coupon_api.services;
 import com.nfdeveloper.coupon_api.dto.CupomCreateDTO;
 import com.nfdeveloper.coupon_api.dto.CupomResponseDTO;
 import com.nfdeveloper.coupon_api.exceptions.customizadas.EntidadeNaoEcontradaException;
+import com.nfdeveloper.coupon_api.exceptions.customizadas.RegraNegocioException;
 import com.nfdeveloper.coupon_api.mappers.CupomMapper;
 import com.nfdeveloper.coupon_api.models.Cupom;
 import com.nfdeveloper.coupon_api.models.enums.Status;
@@ -122,6 +123,15 @@ class CupomServiceTest {
         when(repository.findById(cupomId)).thenReturn(Optional.empty());
 
         assertThrows(EntidadeNaoEcontradaException.class, () -> cupomService.deletar(cupomId));
+        verify(repository, never()).save(any(Cupom.class));
+    }
+
+    @Test
+    void deletar_DeveLancarExcecaoQuandoCupomJaEstiverDeletado() {
+        cupom.alteraStatus(Status.DELETED);
+        when(repository.findById(cupomId)).thenReturn(Optional.of(cupom));
+
+        assertThrows(RegraNegocioException.class, () -> cupomService.deletar(cupomId));
         verify(repository, never()).save(any(Cupom.class));
     }
 }
